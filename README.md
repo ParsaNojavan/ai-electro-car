@@ -72,10 +72,10 @@
 
 | Component | Formal Definition |
 | :--- | :--- |
-| **State Space** | $S = (\text{city\_id},\ \text{battery\_level})$ where $\text{battery\_level} \in [0, 100]$ |
-| **Initial State** | $(\text{start\_city},\ \text{initial\_battery})$ — dynamically selectable by user |
-| **Goal Test** | $\text{city\_id} == \text{goal\_city} \ \land \ \text{battery\_level} \ge 0$ |
-| **Actions** | `DRIVE(u -> v)` if $\text{battery} \ge \text{cost}_{\text{bat}}(u,v)$ &nbsp;\|&nbsp; `CHARGE(u)` if `has_charger(u)` and $\text{battery} < 100$ |
+| **State Space** | $S = ($ `city_id` $,$ `battery_level` $)$ where `battery_level` $\in [0, 100]$ |
+| **Initial State** | $($ `start_city` $,$ `initial_battery` $)$ — dynamically selectable by user |
+| **Goal Test** | `city_id` $=$ `goal_city` $\ \land\ $ `battery_level` $\ge 0$ |
+| **Actions** | `DRIVE(u -> v)` if $\text{battery} \ge \text{cost}_{\text{bat}}(u, v)$ &nbsp;\|&nbsp; `CHARGE(u)` if `has_charger(u)` and $\text{battery} < 100$ |
 | **Step Cost** | Travel time in minutes (weighted by road type & speed) or `8.0 min` for fast charging |
 
 <details>
