@@ -198,3 +198,106 @@ def ucs(problem: EVRoutingProblem) -> SearchResult:
         allow_frontier_update=True,
     )
 
+
+def _recursive_dls_core(
+    problem: EVRoutingProblem,
+    limit: int,
+) -> Tuple[Optional[Node], bool, int, TreeTracker]:
+    """هسته مشترک DLS بازگشتی (مورد استفاده در هر دو الگوریتم DLS و IDS)."""
+    tracker = TreeTracker()
+    root = tracker.create_node(problem.initial_state)
+    expanded_nodes = 0
+
+    def recursive_dls(
+        node: Node,
+        remaining_limit: int,
+        path_states: Set[State],
+    ) -> Tuple[Optional[Node], bool]:
+        nonlocal expanded_nodes
+
+        if problem.is_goal(node.state):
+            return node, False
+        if remaining_limit == 0:
+            return None, True  # cutoff
+
+        tracker.mark_expanded(node)
+        expanded_nodes += 1
+        cutoff_occurred = False
+
+        for action, next_state, step_cost in problem.get_successors(node.state):
+            # جلوگیری از دور روی مسیر فعلی بدون از دست دادن کامل بودن IDS
+            if next_state in path_states:
+                continue
+
+            child = tracker.create_node(
+                state=next_state,
+                parent=node,
+                action=action,
+                path_cost=node.path_cost + step_cost,
+                depth=node.depth + 1,
+            )
+            path_states.add(next_state)
+            result_node, child_cutoff = recursive_dls(child, remaining_limit - 1, path_states)
+            path_states.remove(next_state)
+
+            if result_node is not None:
+                return result_node, False
+            if child_cutoff:
+                cutoff_occurred = True
+
+        return None, cutoff_occurred
+
+    goal_node, cutoff = recursive_dls(root, limit, {root.state})
+    return goal_node, cutoff, expanded_nodes, tracker
+
+
+def dls(problem: EVRoutingProblem, limit: int = 8) -> SearchResult:
+    """جستجوی عمقی محدود (Depth-Limited Search)."""
+    start_time = time.perf_counter()
+    goal_node, cutoff, expanded_nodes, tracker = _recursive_dls_core(problem, limit)
+    return _build_result(
+        algorithm="dls",
+        problem=problem,
+        goal_node=goal_node,
+        expanded_nodes=expanded_nodes,
+        tracker=tracker,
+        start_time=start_time,
+        cutoff=(goal_node is None and cutoff),
+    )
+
+
+def ids(problem: EVRoutingProblem, max_depth: int = 20) -> SearchResult:
+    """جستجوی عمیق‌کننده تکراری (Iterative Deepening Search)."""
+    start_time = time.perf_counter()
+    total_expanded = 0
+    total_generated = 0
+    last_tracker = TreeTracker()
+
+    for depth_limit in range(max_depth + 1):
+        goal_node, cutoff, expanded, tracker = _recursive_dls_core(problem, depth_limit)
+        total_expanded += expanded
+        total_generated += len(tracker.nodes)
+        last_tracker = tracker
+
+        if goal_node is not None:
+            return _build_result(
+                algorithm="ids",
+                problem=problem,
+                goal_node=goal_node,
+                expanded_nodes=total_expanded,
+                tracker=tracker,
+                start_time=start_time,
+                total_generated=total_generated,
+            )
+        if not cutoff:
+            break
+
+    return _build_result(
+        algorithm="ids",
+        problem=problem,
+        goal_node=None,
+        expanded_nodes=total_expanded,
+        tracker=last_tracker,
+        start_time=start_time,
+        total_generated=total_generated,
+    )
