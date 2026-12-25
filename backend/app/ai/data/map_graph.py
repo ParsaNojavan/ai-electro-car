@@ -61,22 +61,22 @@ def _build_edge(
 
 
 CITIES: Dict[str, CityNode] = {
-    "N1":  CityNode("N1",  "راه‌آهن (مبدأ)",         38.0715, 46.2355, has_charger=False),
-    "N2":  CityNode("N2",  "میدان آذربایجان",        38.0975, 46.2450, has_charger=False),
-    "N3":  CityNode("N3",  "نصف‌راه",                38.0745, 46.2630, has_charger=False),
-    "N4":  CityNode("N4",  "لاله (ایستگاه شارژ)",    38.0495, 46.2560, has_charger=True),
-    "N5":  CityNode("N5",  "میدان ساعت (هدف ۱)",     38.0738, 46.2965, has_charger=False),
-    "N6":  CityNode("N6",  "چایکنار (ایستگاه شارژ)", 38.0940, 46.2910, has_charger=True),
-    "N7":  CityNode("N7",  "منظریه",                 38.0535, 46.2920, has_charger=False),
-    "N8":  CityNode("N8",  "آبرسان",                 38.0680, 46.3270, has_charger=False),
-    "N9":  CityNode("N9",  "فهمیده (ایستگاه شارژ)",  38.0920, 46.3320, has_charger=True),
-    "N10": CityNode("N10", "زعفرانیه",               38.0450, 46.3260, has_charger=False),
-    "N11": CityNode("N11", "ولیعصر (هدف ۲)",         38.0675, 46.3610, has_charger=False),
-    "N12": CityNode("N12", "رشدیه (ایستگاه شارژ)",   38.1010, 46.3670, has_charger=True),
-    "N13": CityNode("N13", "باغمیشه",                38.0840, 46.3690, has_charger=False),
-    "N14": CityNode("N14", "یاغچیان",                38.0375, 46.3570, has_charger=False),
-    "N15": CityNode("N15", "ائل‌گلی (ایستگاه شارژ)", 38.0270, 46.3655, has_charger=True),
-    "N16": CityNode("N16", "میدان بسیج (هدف ۳)",     38.0565, 46.3960, has_charger=False),
+    "N1":  CityNode("N1",  "راه‌آهن (مبدأ)",         38.07227435562684, 46.233269267979075, has_charger=False),
+    "N2":  CityNode("N2",  "میدان آذربایجان",        38.11223105265181, 46.271749025651346, has_charger=False),
+    "N3":  CityNode("N3",  "نصف‌راه",                38.0746249555065,  46.254131439128244, has_charger=False),
+    "N4":  CityNode("N4",  "لاله (ایستگاه شارژ)",    38.06204383382268, 46.25919551030855,  has_charger=True),
+    "N5":  CityNode("N5",  "میدان ساعت (هدف ۱)",     38.07423672234036, 46.29619193914409,  has_charger=False),
+    "N6":  CityNode("N6",  "چایکنار (ایستگاه شارژ)", 38.07933508706477, 46.288801942842035, has_charger=True),
+    "N7":  CityNode("N7",  "منظریه",                 38.05055229276369, 46.27245776797836,  has_charger=False),
+    "N8":  CityNode("N8",  "آبرسان",                 38.06707021343419, 46.32181014099251,  has_charger=False),
+    "N9":  CityNode("N9",  "فهمیده (ایستگاه شارژ)",  38.07586897418501, 46.36321513929606,  has_charger=True),
+    "N10": CityNode("N10", "زعفرانیه",               38.044774132298905, 46.337651317569005, has_charger=False),
+    "N11": CityNode("N11", "ولیعصر (هدف ۲)",         38.060193873048746, 46.361364181529034, has_charger=False),
+    "N12": CityNode("N12", "رشدیه (ایستگاه شارژ)",   38.08504575199401, 46.36684745448642,  has_charger=True),
+    "N13": CityNode("N13", "باغمیشه",                38.07123145014834, 46.38463372564986,  has_charger=False),
+    "N14": CityNode("N14", "یاغچیان",                38.02742949491584, 46.38511123729321,  has_charger=False),
+    "N15": CityNode("N15", "ائل‌گلی (ایستگاه شارژ)", 38.02702145516366, 46.360663139142225, has_charger=True),
+    "N16": CityNode("N16", "میدان بسیج (هدف ۳)",     38.03381006540216, 46.400102197070105, has_charger=False),
 }
 
 

@@ -1,0 +1,22 @@
+goal_index,goal_id,algorithm,found,cutoff,total_cost_min,expanded_nodes,generated_nodes,execution_time_ms,charges
+Goal 1 (N5),N5,BFS,True,False,14.93,3,10,0.0378,0
+Goal 1 (N5),N5,DFS,True,False,41.56,24,32,0.0545,2
+Goal 1 (N5),N5,UCS,True,False,8.12,9,22,0.0468,0
+Goal 1 (N5),N5,DLS,True,False,31.45,10,17,0.0291,1
+Goal 1 (N5),N5,IDS,True,False,14.93,4,15,0.0245,0
+Goal 1 (N5),N5,GREEDY,True,False,14.93,3,8,0.0315,0
+Goal 1 (N5),N5,A_STAR,True,False,8.12,5,12,0.0324,0
+Goal 2 (N11),N11,BFS,True,False,22.47,38,58,0.0839,1
+Goal 2 (N11),N11,DFS,True,False,62.06,37,55,0.0741,3
+Goal 2 (N11),N11,UCS,True,False,22.47,60,79,0.1386,1
+Goal 2 (N11),N11,DLS,True,False,27.45,20,44,0.0557,1
+Goal 2 (N11),N11,IDS,True,False,22.47,120,236,0.3022,1
+Goal 2 (N11),N11,GREEDY,True,False,34.53,9,20,0.0589,1
+Goal 2 (N11),N11,A_STAR,True,False,22.47,32,54,0.1458,1
+Goal 3 (N16),N16,BFS,True,False,32.43,79,90,0.1353,2
+Goal 3 (N16),N16,DFS,True,False,100.83,70,96,0.1233,5
+Goal 3 (N16),N16,UCS,True,False,32.43,98,133,0.2202,2
+Goal 3 (N16),N16,DLS,False,True,,131,257,0.3365,0
+Goal 3 (N16),N16,IDS,True,False,32.43,319,632,0.8199,2
+Goal 3 (N16),N16,GREEDY,True,False,44.36,15,29,0.0798,2
+Goal 3 (N16),N16,A_STAR,True,False,32.43,75,95,0.2605,2
